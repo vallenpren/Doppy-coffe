@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dopy Coffee - Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  <!-- Sidebar -->
+  <aside class="sidebar glass-effect">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-coffee"></i> Dopy Coffee</h2>
+    </div>
+    <ul class="nav-links">
+      <li class="active" data-view="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</li>
+      <li data-view="catalog"><i class="fas fa-box-open"></i> Catalog & Stock</li>
+      <li data-view="finance"><i class="fas fa-file-invoice-dollar"></i> Financial Reports</li>
+    </ul>
+    <div class="user-profile">
+      <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="Admin">
+      <div>
+        <h4>Super Admin</h4>
+        <small>Owner</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="top-nav glass-effect">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search beans, orders, reports...">
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn"><i class="fas fa-bell"></i></button>
+        <button class="icon-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+      </div>
+    </header>
+
+    <!-- Views Container -->
+    <div class="views-container">
+      
+      <!-- Dashboard View -->
+      <section id="dashboard" class="view-section active">
+        <h1 class="page-title">Analytics Dashboard</h1>
+        
+        <div class="stats-grid">
+          <div class="stat-card glass-effect">
+            <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+            <div class="stat-details">
+              <h3>Total Revenue</h3>
+              <h2>Rp 45,000,000</h2>
+              <span class="positive"><i class="fas fa-arrow-up"></i> 12.5% vs last month</span>
+            </div>
+          </div>
+          <div class="stat-card glass-effect">
+            <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+            <div class="stat-details">
+              <h3>Total Orders</h3>
+              <h2>1,250</h2>
+              <span class="positive"><i class="fas fa-arrow-up"></i> 8.2% vs last month</span>
+            </div>
+          </div>
+          <div class="stat-card glass-effect">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-details">
+              <h3>Active Members</h3>
+              <h2>340</h2>
+              <span class="positive"><i class="fas fa-arrow-up"></i> 5.1% vs last month</span>
+            </div>
+          </div>
+          <div class="stat-card glass-effect warning-bg">
+            <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="stat-details">
+              <h3>Low Stock Beans</h3>
+              <h2>3</h2>
+              <span>Requires immediate restock</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-section glass-effect">
+          <div class="chart-header">
+            <h3>Sales Overview</h3>
+            <div class="chart-controls">
+              <button class="active" onclick="updateChart('day')">Day</button>
+              <button onclick="updateChart('week')">Week</button>
+              <button onclick="updateChart('month')">Month</button>
+            </div>
+          </div>
+          <canvas id="salesChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Catalog & Stock View -->
+      <section id="catalog" class="view-section">
+        <div class="page-header">
+          <h1 class="page-title">Catalog & Stock Management</h1>
+          <button class="btn-primary" onclick="openAddMenuModal()"><i class="fas fa-plus"></i> Add New Bean</button>
+        </div>
+        <div class="table-container glass-effect">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Bean Name</th>
+                <th>Category</th>
+                <th>Price / 200g</th>
+                <th>Stock (Bags)</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="catalogTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Finance View -->
+      <section id="finance" class="view-section">
+        <div class="page-header">
+          <h1 class="page-title">Financial Reports</h1>
+          <button class="btn-primary" onclick="exportToExcel()"><i class="fas fa-file-excel"></i> Export to Excel</button>
+        </div>
+        <div class="finance-summary grid-2">
+          <div class="summary-card glass-effect">
+            <h3>Income Statement Synopsis</h3>
+            <div class="finance-row"><span>Gross Sales</span> <strong>Rp 45,000,000</strong></div>
+            <div class="finance-row"><span>COGS</span> <strong>Rp 15,000,000</strong></div>
+            <div class="finance-row"><span>Gross Profit</span> <strong class="text-green">Rp 30,000,000</strong></div>
+            <div class="finance-row"><span>Operating Expenses</span> <strong>Rp 8,000,000</strong></div>
+            <hr>
+            <div class="finance-row"><span>Net Income</span> <strong class="text-green">Rp 22,000,000</strong></div>
+          </div>
+          <div class="summary-card glass-effect">
+            <h3>Cash Flow Snapshot</h3>
+            <div class="finance-row"><span>Operating Activities</span> <strong class="text-green">+ Rp 24,000,000</strong></div>
+            <div class="finance-row"><span>Investing Activities</span> <strong class="text-red">- Rp 5,000,000</strong></div>
+            <div class="finance-row"><span>Financing Activities</span> <strong>Rp 0</strong></div>
+            <hr>
+            <div class="finance-row"><span>Net Cash Flow</span> <strong class="text-green">+ Rp 19,000,000</strong></div>
+          </div>
+        </div>
+        
+        <div class="table-container glass-effect mt-20">
+          <h3>Recent Transactions</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Ref ID</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="financeTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- AI Chatbot Pop up -->
+  <div class="chatbot-container" id="chatbotContainer">
+    <div class="chatbot-logo" id="chatbotToggle" onclick="toggleChatbot()">
+      <i class="fas fa-robot"></i>
+    </div>
+    <div class="chatbot-window glass-effect" id="chatbotWindow">
+      <div class="chatbot-header">
+        <h3><i class="fas fa-robot"></i> Dopy AI Analyst</h3>
+        <button class="icon-btn" onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="chatbot-messages" id="chatbotMessages">
+        <div class="message ai">
+          <p>Hello Admin! I've analyzed our recent sales.</p>
+          <p><strong>Recommendation:</strong> Restock "Sumatra Mandheling" as it's selling 20% faster than usual. You may want to reduce "Robusta Local" stock or offer a discount to move inventory.</p>
+          <div class="message-actions">
+            <button onclick="autoUpdateStock('Sumatra Mandheling', 50)">Auto-Restock Sumatra (+50)</button>
+            <button onclick="createDiscount('Robusta Local', 15)">Apply 15% Discount on Robusta</button>
+          </div>
+        </div>
+      </div>
+      <div class="chatbot-input">
+        <input type="text" id="chatInput" placeholder="Ask for analysis or commands...">
+        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="addMenuModal" class="modal-overlay">
+    <div class="modal-content glass-effect">
+      <h2>Add/Edit Bean</h2>
+      <form id="beanForm" onsubmit="handleBeanSubmit(event)">
+        <input type="hidden" id="beanId">
+        <div class="form-group">
+          <label>Photo URL</label>
+          <input type="text" id="beanPhoto" required placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>Bean Name</label>
+          <input type="text" id="beanName" required>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="beanCategory">
+            <option>Arabica</option>
+            <option>Robusta</option>
+            <option>Blend</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Price (Rp)</label>
+          <input type="number" id="beanPrice" required>
+        </div>
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" id="beanStock" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal('addMenuModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Save Catalog</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/main.js" type="module"></script>
+</body>
+</html>
